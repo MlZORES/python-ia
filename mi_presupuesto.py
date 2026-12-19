@@ -1,6 +1,13 @@
 #iniciamos la lista
 lista_de_compras=[]
 lista_de_gastos=[]
+def pedir_si_no(mensaje):
+  while True:
+    respuesta= input(mensaje).lower().strip()
+    if respuesta in["si","no"]:
+      return respuesta
+    else:
+      print("solo se acepta si/no, intenta otra vez")
 def pedir_numero(mensaje):
   while True:
     try:
@@ -14,14 +21,9 @@ while True:
  compra = input("¿de que fue la compra?: ")
  lista_de_compras.append(compra)
  lista_de_gastos.append(gasto)
- while True:
-  respuesta= input("¿quieres agregar otro gasto?, si/no: ").lower().strip()
-  if respuesta in["si","no"]:
-    break
-  else:
-     print("solo se acepta si/no, intenta otra vez")
- if respuesta =="no":
-  break
+ respuesta= pedir_si_no("¿quieres agregar otro gasto?, si/no: ")
+ if respuesta == "no":
+      break
 #ingresar datos de capital
 debito= pedir_numero("¿cuanto dinero en debito tienes?")
 credito= pedir_numero("¿cuanto credito tienes?")               
