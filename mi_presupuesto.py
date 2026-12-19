@@ -1,39 +1,30 @@
 #iniciamos la lista
 lista_de_compras=[]
 lista_de_gastos=[]
-#ingresar el bucle de compra
-while True:
+def pedir_numero(mensaje):
+  while True:
+    try:
+      cantidad= float(input(mensaje))
+      return cantidad
+    except:
+      print("solo se aceptan numeros")
 #ingresar datos de compra
- while True:
-  try:
-   gasto= float(input("¿de cuanto es la compra?: "))
-   break
-  except:
-   print("solo se aceptan numeros, ingresa la cantidad")
+while True:
+ gasto= pedir_numero("¿de cuanto es la compra?: ")
  compra = input("¿de que fue la compra?: ")
  lista_de_compras.append(compra)
  lista_de_gastos.append(gasto)
  while True:
-  respuesta= input("¿quieres agregar otro gasto?, si/no: ")
+  respuesta= input("¿quieres agregar otro gasto?, si/no: ").lower().strip()
   if respuesta in["si","no"]:
     break
   else:
      print("solo se acepta si/no, intenta otra vez")
  if respuesta =="no":
-    break
+  break
 #ingresar datos de capital
-while True:
-  try:
-   debito= float(input("¿cuanto dinero en debito tienes?"))
-   break
-  except:
-    print("solo se aceptan numeros")
-while True:
-  try:
-   credito= float(input("¿cuanto credito tienes?"))
-   break
-  except:
-    print("solo se aceptan numeros")                    
+debito= pedir_numero("¿cuanto dinero en debito tienes?")
+credito= pedir_numero("¿cuanto credito tienes?")               
 saldo_total= credito+debito
 #imprimir gastos registrados
 print("tu lista de gastos es: ")
