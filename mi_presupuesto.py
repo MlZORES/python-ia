@@ -1,4 +1,4 @@
-#iniciamos la lista
+#listas y funciones
 lista_de_compras=[]
 lista_de_gastos=[]
 def pedir_si_no(mensaje):
