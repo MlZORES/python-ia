@@ -1,3 +1,4 @@
+import json
 def compras(mensaje):
             compra=input(mensaje).strip().lower()
             return compra
@@ -24,5 +25,10 @@ while True:
        respuesta=si_no("¿quieres ingresar otra compra?")
        if respuesta == "no":
               break
+total=0
 for gasto in gastos:
+    total=total+gasto["cantidad"]
     print(gasto["compra"],gasto["cantidad"])
+print("total=",total)
+with open ("gastos.json","w") as archivo:
+       json.dump(gastos,archivo)
