@@ -7,7 +7,7 @@ except:
 def pedir_opcion(mensaje):
       while True:
             opcion=input(mensaje).strip()
-            if opcion in["1","2","3"]:
+            if opcion in["1","2","3","4"]:
                 return opcion
             else:
                 print("selecciona una de las opciones disponibles")
@@ -31,7 +31,8 @@ def si_no(mensaje):
 while True:
     print("1.Agregar gasto")
     print("2.ver gastos y total")
-    print("3.salir")
+    print("3.borrar gastos")
+    print("4.salir")
     opcion=pedir_opcion("selecciona una opcion")
     if opcion == "1":
      while True:
@@ -44,11 +45,19 @@ while True:
               break
     elif opcion =="2":      
         total=0
-        for gasto in gastos:
+        for indice,gasto in enumerate(gastos):
          total=total+gasto["cantidad"]
-         print(gasto["compra"],gasto["cantidad"])
-         print("total=",total)
+         print(indice+1,gasto["compra"],gasto["cantidad"])
+        print("total=",total)
     elif opcion =="3":
+         numero=int(input("numero a borrar:"))
+         indice=numero-1
+         if 0 <=indice <len(gastos):
+              gastos.pop(indice)
+              print("gasto borrado")
+         else:
+              print("ese numero no existe")
+    elif opcion =="4":
      with open ("gastos.json","w") as archivo:
        json.dump(gastos,archivo)
      break
