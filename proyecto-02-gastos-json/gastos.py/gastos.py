@@ -11,6 +11,13 @@ def pedir_opcion(mensaje):
                 return opcion
             else:
                 print("selecciona una de las opciones disponibles")
+def pedir_entero(mensaje):
+     while True:
+          try:
+               entero=int(input(mensaje))
+               return entero
+          except:
+               print("solo acepta numeros enteros")
 def compras(mensaje):
             compra=input(mensaje).strip().lower()
             return compra
@@ -50,12 +57,17 @@ while True:
          print(indice+1,gasto["compra"],gasto["cantidad"])
         print("total=",total)
     elif opcion =="3":
-         numero=int(input("numero a borrar:"))
-         indice=numero-1
-         if 0 <=indice <len(gastos):
+         if len(gastos) == 0:
+            print("no hay gastos para borrar")
+         else:
+          for indice,gasto in enumerate(gastos):
+              print(indice+1,gasto["compra"])
+          numero=pedir_entero("numero a borrar:")
+          indice=numero-1
+          if 0 <=indice <len(gastos):
               gastos.pop(indice)
               print("gasto borrado")
-         else:
+          else:
               print("ese numero no existe")
     elif opcion =="4":
      with open ("gastos.json","w") as archivo:
