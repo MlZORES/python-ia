@@ -11,6 +11,9 @@ def pedir_opcion(mensaje):
                 return opcion
             else:
                 print("selecciona una de las opciones disponibles")
+def guardar_gastos(gastos):
+     with open ("gastos.json","w") as archivo:
+            json.dump(gastos,archivo)
 def calcular_total (gastos):
      total=0
      for gasto in gastos:
@@ -58,6 +61,7 @@ while True:
        gastos.append(nuevo_gasto)
        respuesta=si_no("¿quieres ingresar otra compra?")
        if respuesta == "no":
+              guardar_gastos(gastos)
               break
     elif opcion =="2":      
      mostrar_gastos(gastos)
@@ -71,11 +75,11 @@ while True:
           indice=numero-1
           if 0 <=indice <len(gastos):
               gastos.pop(indice)
+              guardar_gastos(gastos)
               print("gasto borrado")
           else:
               print("ese numero no existe")
     elif opcion =="4":
-     with open ("gastos.json","w") as archivo:
-       json.dump(gastos,archivo)
+     guardar_gastos(gastos)
      break
      
