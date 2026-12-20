@@ -11,6 +11,15 @@ def pedir_opcion(mensaje):
                 return opcion
             else:
                 print("selecciona una de las opciones disponibles")
+def calcular_total (gastos):
+     total=0
+     for gasto in gastos:
+          total=total+gasto["cantidad"]
+     return total
+     
+def mostrar_gastos(gastos):
+    for indice,gasto in enumerate(gastos):
+             print(indice+1,gasto["compra"],gasto["cantidad"])
 def pedir_entero(mensaje):
      while True:
           try:
@@ -51,17 +60,13 @@ while True:
        if respuesta == "no":
               break
     elif opcion =="2":      
-        total=0
-        for indice,gasto in enumerate(gastos):
-         total=total+gasto["cantidad"]
-         print(indice+1,gasto["compra"],gasto["cantidad"])
-        print("total=",total)
+     mostrar_gastos(gastos)
+     print("total=",calcular_total(gastos))
     elif opcion =="3":
          if len(gastos) == 0:
             print("no hay gastos para borrar")
          else:
-          for indice,gasto in enumerate(gastos):
-              print(indice+1,gasto["compra"])
+          mostrar_gastos(gastos)
           numero=pedir_entero("numero a borrar:")
           indice=numero-1
           if 0 <=indice <len(gastos):
